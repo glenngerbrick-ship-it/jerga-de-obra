@@ -5,12 +5,13 @@
 Unfiltered Spanish for construction, welding, and trades jobsites — crew slang (*jerga*), not tourist textbook lines. Clever, funny, and as vulgar as the jobsite gets.
 
 ## Features
+- **Shift path** — linear training: Safety → Tools → trades → Jerga last; each shift is Learn → Flip → Check (pass to unlock)
 - Categories including **Jerga** (filthy & true), Safety, Tools, Welding, HVAC, Plumbing, Scaffolding, Heavy Equip
 - Search across Spanish, English, and tips
 - Translate box: type English, get the crew phrase (or a labeled machine translation)
 - Pictures for tools, materials, PPE, and equipment
 - Mexican Spanish audio clips for every built-in phrase
-- Flip cards, Drill (ES↔EN), favorites, spaced review
+- Free Drill (ES↔EN), Flip deck, favorites, spaced review
 - First-run tips; add your own crew slang
 - Offline-ready PWA
 - High-vis safety yellow / black / white theme

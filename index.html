@@ -1175,6 +1175,135 @@ input:focus, select:focus, textarea:focus {
   margin-bottom: 14px;
   display: block;
 }
+
+/* —— Linear Shift training —— */
+.shift-hero {
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fffce6, #ffe566 55%, #ffd100);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 18px 16px 16px;
+  margin-bottom: 16px;
+  animation: rise 0.45s ease both;
+}
+.shift-hero .eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.shift-hero h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 7vw, 2.5rem);
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  margin-bottom: 6px;
+}
+.shift-hero p {
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+}
+.shift-steps {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.shift-steps button {
+  flex: 1;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 10px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.shift-steps button.on {
+  background: var(--blaze);
+  opacity: 1;
+}
+.shift-steps button.done {
+  opacity: 1;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  padding: 12px 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lesson-row:active { transform: scale(0.99); }
+.lesson-row.current {
+  background: var(--blaze);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.lesson-row.done { background: #f7fff9; }
+.lesson-row.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--paper-2);
+}
+.lesson-num {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  min-width: 2.1rem;
+  line-height: 1;
+}
+.lesson-row .meta { flex: 1; min-width: 0; }
+.lesson-row .meta strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.lesson-row .meta span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lesson-state {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.path-rail {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+.path-rail i {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(10,10,10,0.12);
+  border: 1px solid var(--line);
+}
+.path-rail i.on { background: var(--blaze); border-color: var(--ink); }
+.path-rail i.done { background: var(--ok); border-color: var(--ink); }
 </style>
 </head>
 <body>
@@ -1217,7 +1346,7 @@ input:focus, select:focus, textarea:focus {
 
 <nav class="bottom-nav" aria-label="Primary">
   <button class="nav-btn on" data-view="home"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.2V20h11V10.2"/><path d="M10 20v-6h4v6"/></svg></span>Home</button>
-  <button class="nav-btn" data-view="cards"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="11" height="14" rx="2"/><path d="M16 17v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1"/></svg></span>Flip</button>
+  <button class="nav-btn" data-view="train"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 19V7l6-3 6 3v12"/><path d="M10 19v-5h4v5"/></svg></span>Shift</button>
   <button class="nav-btn" data-view="quiz"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/></svg></span>Drill</button>
   <button class="nav-btn" data-view="add"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
   <button class="nav-btn" data-view="progress"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></span>More</button>
@@ -1250,18 +1379,27 @@ const QUIZ_LINES = {
 
 const ONBOARD_STEPS = [
   {
-    title: "Talk like the crew",
-    body: "Browse Safety, Tools, Jerga, HVAC — phrases people actually yell, including the filthy ones."
+    title: "Work the shift path",
+    body: "Shift is linear training: Safety first, then Tools, trades, and Jerga last. Learn → Flip → Check."
   },
   {
     title: "Hear real Mexican Spanish",
-    body: "Tap SAY for Mexican Spanish clips. Flip, Drill both ways, star the keepers — vulgar allowed."
+    body: "Tap SAY for Mexican Spanish clips. Pass a Check to unlock the next shift — vulgar allowed."
   },
   {
-    title: "Review what sticks",
-    body: "Mark GOT IT, Review due phrases, add your crew's worst hits. Offline once installed."
+    title: "Free practice anytime",
+    body: "Drill any mix, star keepers, review due phrases, and add your crew's worst hits. Offline once installed."
   }
 ];
+
+/* Safety → tools → trades → filthy last */
+const SHIFT_ORDER = [
+  "Safety", "Tools", "Materials", "Commands", "Daily",
+  "Electrical", "Concrete", "HVAC", "Plumbing",
+  "Scaffolding", "Heavy", "Welding", "Jerga"
+];
+const LESSON_SIZE = 8;
+const LESSON_PASS = 0.7;
 
 let customPhrases = safeParse("customPhrases", []);
 let knownIds = new Set(safeParse("knownIds", []));
@@ -1280,12 +1418,21 @@ let quizIndex = 0;
 let quizScore = 0;
 let quizStreak = 0;
 let quizQuestions = [];
-let quizMode = "mixed"; // mixed | review | favorites
+let quizMode = "mixed"; // mixed | review | favorites | lesson
 let cardDeck = [];
 let cardIndex = 0;
 let cardFlipped = false;
 let moreTab = "stats";
 let activeAudio = null;
+let trainScreen = "path"; // path | lesson
+let trainStep = "learn"; // learn | flip | drill
+let lessonQuizActive = false;
+let curriculumCache = null;
+
+let shiftProgress = safeParse("shiftProgress", null);
+if (!shiftProgress || !Array.isArray(shiftProgress.completed)) {
+  shiftProgress = { completed: [], currentId: null, step: "learn" };
+}
 
 const main = document.getElementById("mainContent");
 const tabs = document.getElementById("categoryTabs");
@@ -1310,6 +1457,78 @@ function safeParse(key, fallback) {
 
 function phraseId(p) {
   return p.id || `${p.cat}::${p.es}::${p.en}`;
+}
+
+function persistShift() {
+  localStorage.setItem("shiftProgress", JSON.stringify(shiftProgress));
+}
+
+function buildCurriculum() {
+  if (curriculumCache) return curriculumCache;
+  const lessons = [];
+  let n = 0;
+  SHIFT_ORDER.forEach(catId => {
+    const cat = categories.find(c => c.id === catId);
+    const phrases = builtInPhrases.filter(p => p.cat === catId);
+    if (!phrases.length) return;
+    const chunks = [];
+    for (let i = 0; i < phrases.length; i += LESSON_SIZE) {
+      chunks.push(phrases.slice(i, i + LESSON_SIZE));
+    }
+    if (chunks.length > 1 && chunks[chunks.length - 1].length < 3) {
+      chunks[chunks.length - 2] = chunks[chunks.length - 2].concat(chunks.pop());
+    }
+    chunks.forEach((chunk, partIdx) => {
+      n += 1;
+      lessons.push({
+        id: `${catId}-${partIdx}`,
+        number: n,
+        cat: catId,
+        catName: cat ? cat.name : catId,
+        part: partIdx + 1,
+        parts: chunks.length,
+        phraseIds: chunk.map(phraseId),
+        title: chunks.length > 1
+          ? `${cat ? cat.name : catId} · Part ${partIdx + 1}`
+          : (cat ? cat.name : catId)
+      });
+    });
+  });
+  curriculumCache = lessons;
+  return lessons;
+}
+
+function lessonPhrases(lesson) {
+  const map = new Map(builtInPhrases.map(p => [phraseId(p), p]));
+  return lesson.phraseIds.map(id => map.get(id)).filter(Boolean);
+}
+
+function ensureShiftCursor() {
+  const lessons = buildCurriculum();
+  if (!lessons.length) return null;
+  const completed = new Set(shiftProgress.completed);
+  let current = lessons.find(l => l.id === shiftProgress.currentId);
+  if (!current || completed.has(current.id)) {
+    current = lessons.find(l => !completed.has(l.id)) || lessons[lessons.length - 1];
+    shiftProgress.currentId = current.id;
+    persistShift();
+  }
+  return current;
+}
+
+function lessonStatus(lesson) {
+  if (shiftProgress.completed.includes(lesson.id)) return "done";
+  const lessons = buildCurriculum();
+  const idx = lessons.findIndex(l => l.id === lesson.id);
+  const firstOpen = lessons.findIndex(l => !shiftProgress.completed.includes(l.id));
+  if (idx === firstOpen || lesson.id === shiftProgress.currentId) return "current";
+  if (firstOpen >= 0 && idx > firstOpen) return "locked";
+  return "current";
+}
+
+function setNavView(view) {
+  currentView = view;
+  document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("on", x.dataset.view === view));
 }
 
 function getAllPhrases() {
@@ -1609,10 +1828,38 @@ function renderHome() {
   const favs = all.filter(p => favoriteIds.has(phraseId(p)));
 
   if (currentCat === "all" && !searching) {
+    if (translateBox) translateBox.hidden = true;
     const popular = all.slice(0, 8);
+    const lessons = buildCurriculum();
+    const current = ensureShiftCursor();
+    const doneCount = shiftProgress.completed.length;
+    const allDone = current && doneCount >= lessons.length;
+    const heroTitle = !current ? "Shift path"
+      : allDone ? "Shift complete"
+      : `Shift ${current.number} · ${current.title}`;
+    const heroBody = !current ? "Linear training from Safety to Jerga."
+      : allDone ? `You cleared all ${lessons.length} shifts. Run free Drill or review due cards.`
+      : `Learn → Flip → Check · ${current.phraseIds.length} phrases · ${doneCount}/${lessons.length} done`;
+    const heroCta = allDone ? "Browse shifts" : (doneCount ? "Continue shift" : "Start shift 1");
     main.innerHTML = `
+      <div class="shift-hero">
+        <div class="eyebrow">Linear training</div>
+        <h2>${escapeHtml(heroTitle)}</h2>
+        <p>${escapeHtml(heroBody)}</p>
+        <div class="path-rail" aria-hidden="true">
+          ${lessons.map((l, i) => {
+            const st = lessonStatus(l);
+            const cls = st === "done" ? "done" : (st === "current" ? "on" : "");
+            return `<i class="${cls}"></i>`;
+          }).join("")}
+        </div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" class="btn steel" id="goShift">${escapeHtml(heroCta)}</button>
+          ${due.length ? `<button type="button" class="btn ghost" id="goReview">Review ${due.length}</button>` : ""}
+        </div>
+      </div>
       <div class="quick-row">
-        <button type="button" class="btn" id="goReview">${due.length ? `Review ${due.length} due` : "Review (none due)"}</button>
+        <button type="button" class="btn" id="goFreeDrill">Free Drill</button>
         <button type="button" class="btn steel" id="goFavs">★ Favorites (${favs.length})</button>
       </div>
       <div class="cat-grid">
@@ -1633,10 +1880,23 @@ function renderHome() {
     main.querySelectorAll(".cat-btn").forEach(c => {
       c.onclick = () => { currentCat = c.dataset.cat; render(); };
     });
-    document.getElementById("goReview").onclick = () => {
-      currentView = "quiz";
-      quizMode = "review";
-      document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("on", x.dataset.view === "quiz"));
+    document.getElementById("goShift").onclick = () => {
+      setNavView("train");
+      trainScreen = allDone ? "path" : "lesson";
+      trainStep = shiftProgress.step || "learn";
+      renderTrain();
+    };
+    const reviewBtn = document.getElementById("goReview");
+    if (reviewBtn) {
+      reviewBtn.onclick = () => {
+        setNavView("quiz");
+        quizMode = "review";
+        startQuiz(true);
+      };
+    }
+    document.getElementById("goFreeDrill").onclick = () => {
+      setNavView("quiz");
+      quizMode = "mixed";
       startQuiz(true);
     };
     document.getElementById("goFavs").onclick = () => {
@@ -1663,8 +1923,314 @@ function renderHome() {
   attachPhraseHandlers();
 }
 
+function hideBrowseChrome() {
+  setBrowsing(false);
+  tabs.style.display = "none";
+  tabs.innerHTML = "";
+}
+
+function renderTrain() {
+  hideBrowseChrome();
+  lessonQuizActive = false;
+  const lessons = buildCurriculum();
+  if (!lessons.length) {
+    main.innerHTML = `<div class="empty"><h3>No shifts yet</h3><p>Phrase bank is empty.</p></div>`;
+    return;
+  }
+  ensureShiftCursor();
+  if (trainScreen === "path") {
+    renderTrainPath(lessons);
+    return;
+  }
+  const lesson = lessons.find(l => l.id === shiftProgress.currentId) || lessons[0];
+  shiftProgress.currentId = lesson.id;
+  if (trainStep === "flip") {
+    startLessonFlip(lesson, false);
+    return;
+  }
+  if (trainStep === "drill") {
+    startLessonDrill(lesson);
+    return;
+  }
+  renderLessonLearn(lesson);
+}
+
+function renderTrainPath(lessons) {
+  const doneCount = shiftProgress.completed.length;
+  main.innerHTML = `
+    <div class="panel blaze">
+      <h2>Shift path</h2>
+      <p class="lead">One lane: Safety first, Jerga last. Finish Learn → Flip → Check to unlock the next shift.</p>
+      <div class="quiz-meta"><span>${doneCount} / ${lessons.length} cleared</span><span>${Math.round((doneCount / lessons.length) * 100)}%</span></div>
+      <div class="track"><i style="width:${(doneCount / Math.max(lessons.length, 1)) * 100}%"></i></div>
+    </div>
+    <div class="lesson-list">
+      ${lessons.map(l => {
+        const st = lessonStatus(l);
+        const label = st === "done" ? "Done" : st === "current" ? "Now" : "Locked";
+        return `
+          <button type="button" class="lesson-row ${st}" data-id="${escapeHtml(l.id)}" data-status="${st}">
+            <span class="lesson-num">${l.number}</span>
+            <span class="meta">
+              <strong>${escapeHtml(l.title)}</strong>
+              <span>${l.phraseIds.length} phrases</span>
+            </span>
+            <span class="lesson-state">${label}</span>
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `;
+  main.querySelectorAll(".lesson-row").forEach(row => {
+    row.onclick = () => {
+      if (row.dataset.status === "locked") {
+        toast("Clear the open shift first");
+        return;
+      }
+      shiftProgress.currentId = row.dataset.id;
+      trainStep = row.dataset.status === "done" ? "learn" : (shiftProgress.step || "learn");
+      persistShift();
+      trainScreen = "lesson";
+      renderTrain();
+    };
+  });
+}
+
+function lessonStepBar(active) {
+  const order = ["learn", "flip", "drill"];
+  const labels = { learn: "1 Learn", flip: "2 Flip", drill: "3 Check" };
+  const activeIdx = order.indexOf(active);
+  return `
+    <div class="shift-steps" role="group" aria-label="Shift steps">
+      ${order.map((s, i) => {
+        const cls = s === active ? "on" : (i < activeIdx ? "done" : "");
+        return `<button type="button" class="${cls}" data-step="${s}">${labels[s]}</button>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+function bindLessonSteps(lesson) {
+  main.querySelectorAll(".shift-steps button").forEach(b => {
+    b.onclick = () => {
+      trainStep = b.dataset.step;
+      shiftProgress.step = trainStep;
+      persistShift();
+      renderTrain();
+    };
+  });
+}
+
+function renderLessonLearn(lesson) {
+  hideBrowseChrome();
+  trainStep = "learn";
+  shiftProgress.step = "learn";
+  persistShift();
+  const phrases = lessonPhrases(lesson);
+  const st = lessonStatus(lesson);
+  main.innerHTML = `
+    <div class="section-head">
+      <h2>Shift ${lesson.number}</h2>
+      <button type="button" class="btn ghost" id="backPath" style="padding:8px 12px;font-size:0.8rem;">All shifts</button>
+    </div>
+    ${lessonStepBar("learn")}
+    <div class="panel">
+      <h2 style="font-size:1.7rem;">${escapeHtml(lesson.title)}</h2>
+      <p class="lead">Hear each line. Then Flip, then Check to unlock the next shift.</p>
+      <div class="quiz-meta"><span>${phrases.length} phrases</span><span>${st === "done" ? "Cleared" : "In progress"}</span></div>
+    </div>
+    <div class="phrase-list">${phrases.map((p, i) => phraseCard(p, i)).join("")}</div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button type="button" class="btn" id="toFlip">Flip these →</button>
+    </div>
+  `;
+  document.getElementById("backPath").onclick = () => {
+    trainScreen = "path";
+    renderTrain();
+  };
+  document.getElementById("toFlip").onclick = () => {
+    trainStep = "flip";
+    shiftProgress.step = "flip";
+    persistShift();
+    startLessonFlip(lesson, true);
+  };
+  bindLessonSteps(lesson);
+  attachPhraseHandlers();
+}
+
+function startLessonFlip(lesson, reset = true) {
+  hideBrowseChrome();
+  trainStep = "flip";
+  shiftProgress.step = "flip";
+  persistShift();
+  const phrases = lessonPhrases(lesson);
+  if (!phrases.length) {
+    main.innerHTML = `<div class="empty"><h3>Empty shift</h3><p>No phrases in this block.</p></div>`;
+    return;
+  }
+  if (reset || quizMode !== "lesson" || !cardDeck.length) {
+    cardDeck = phrases.slice();
+    cardIndex = 0;
+  }
+  quizMode = "lesson";
+  cardFlipped = false;
+  if (cardIndex >= cardDeck.length) cardIndex = 0;
+  showLessonCard(lesson);
+}
+
+function showLessonCard(lesson) {
+  const p = cardDeck[cardIndex];
+  const id = phraseId(p);
+  const known = knownIds.has(id);
+  const fav = favoriteIds.has(id);
+  const last = cardIndex >= cardDeck.length - 1;
+  main.innerHTML = `
+    <div class="section-head">
+      <h2>Shift ${lesson.number}</h2>
+      <button type="button" class="btn ghost" id="backPath" style="padding:8px 12px;font-size:0.8rem;">All shifts</button>
+    </div>
+    ${lessonStepBar("flip")}
+    <div class="quiz-meta">
+      <span>Card ${cardIndex + 1} / ${cardDeck.length}</span>
+      <span>${known ? "Known" : "Learning"}${fav ? " · ★" : ""}</span>
+    </div>
+    <div class="track"><i style="width:${((cardIndex) / Math.max(cardDeck.length, 1)) * 100}%"></i></div>
+    ${imageTag(p, "flip-pic") ? `<div class="flip-visual">${imageTag(p, "flip-pic")}</div>` : ""}
+    <div class="flip-stage">
+      <div class="flip-card ${cardFlipped ? "show-back" : ""}" id="flipCard" role="button" tabindex="0" aria-label="Flip card">
+        <div class="flip-face front">
+          <div class="lang">Spanish · tap to flip</div>
+          <div class="big">${escapeHtml(p.es)}</div>
+          <div class="hint">${escapeHtml(p.cat)}</div>
+        </div>
+        <div class="flip-face back">
+          <div class="lang">English</div>
+          <div class="big">${escapeHtml(p.en)}</div>
+          <div class="hint">${p.tip ? escapeHtml(p.tip) : "No tip — you got this"}</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="hearCard">Hear Spanish</button>
+      <button type="button" class="btn steel" id="flipBtn">Flip</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn ghost" id="prevCard">Back</button>
+      <button type="button" class="btn ghost" id="markCard">${known ? "Unmark" : "Got it"}</button>
+      <button type="button" class="btn" id="nextCard">${last ? "To Check →" : "Next"}</button>
+    </div>
+  `;
+  document.getElementById("backPath").onclick = () => {
+    trainScreen = "path";
+    renderTrain();
+  };
+  const flip = () => {
+    cardFlipped = !cardFlipped;
+    document.getElementById("flipCard").classList.toggle("show-back", cardFlipped);
+  };
+  document.getElementById("flipCard").onclick = flip;
+  document.getElementById("flipCard").onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+  };
+  document.getElementById("flipBtn").onclick = flip;
+  document.getElementById("hearCard").onclick = () => speak(p);
+  document.getElementById("prevCard").onclick = () => {
+    cardIndex = Math.max(0, cardIndex - 1);
+    cardFlipped = false;
+    showLessonCard(lesson);
+  };
+  document.getElementById("nextCard").onclick = () => {
+    if (last) {
+      trainStep = "drill";
+      shiftProgress.step = "drill";
+      persistShift();
+      startLessonDrill(lesson);
+      return;
+    }
+    cardIndex += 1;
+    cardFlipped = false;
+    showLessonCard(lesson);
+  };
+  document.getElementById("markCard").onclick = () => {
+    const was = knownIds.has(id);
+    toggleKnown(id);
+    if (!was) scheduleReview(id, "good");
+    toast(knownIds.has(id) ? "Marked known" : "Unmarked");
+    showLessonCard(lesson);
+  };
+  bindLessonSteps(lesson);
+}
+
+function startLessonDrill(lesson) {
+  hideBrowseChrome();
+  trainStep = "drill";
+  shiftProgress.step = "drill";
+  persistShift();
+  quizMode = "lesson";
+  lessonQuizActive = true;
+  const phrases = lessonPhrases(lesson);
+  if (phrases.length < 2) {
+    main.innerHTML = `<div class="empty"><h3>Need more phrases</h3><p>This shift is too short to drill.</p></div>`;
+    return;
+  }
+  quizQuestions = shuffle(phrases.slice());
+  quizIndex = 0;
+  quizScore = 0;
+  quizStreak = 0;
+  showQuestion();
+}
+
+function completeLesson(lesson, passed) {
+  lessonQuizActive = false;
+  if (passed && !shiftProgress.completed.includes(lesson.id)) {
+    shiftProgress.completed.push(lesson.id);
+  }
+  const lessons = buildCurriculum();
+  const next = lessons.find(l => !shiftProgress.completed.includes(l.id));
+  if (passed) {
+    shiftProgress.currentId = next ? next.id : lesson.id;
+    shiftProgress.step = "learn";
+    trainStep = "learn";
+  } else {
+    shiftProgress.step = "drill";
+    trainStep = "drill";
+  }
+  persistShift();
+
+  main.innerHTML = `
+    <div class="panel blaze" style="text-align:center;">
+      <h2>${passed ? "Shift cleared" : "Not yet"}</h2>
+      <div class="score-big">${quizScore}/${quizQuestions.length}</div>
+      <p class="lead">${passed
+        ? (next ? `Next up: Shift ${next.number} · ${escapeHtml(next.title)}` : "Whole path done. Filthy and fluent.")
+        : `Need ${Math.ceil(LESSON_PASS * 100)}% to unlock the next shift. Flip again, then Check.`}</p>
+      <div class="btn-row" style="justify-content:center;">
+        ${passed && next
+          ? `<button type="button" class="btn" id="nextShift">Next shift</button>`
+          : ""}
+        <button type="button" class="btn ${passed && next ? "ghost" : ""}" id="retryLesson">${passed ? "Redo Check" : "Try Check again"}</button>
+        <button type="button" class="btn ghost" id="backPath">All shifts</button>
+      </div>
+    </div>
+  `;
+  const nextBtn = document.getElementById("nextShift");
+  if (nextBtn) {
+    nextBtn.onclick = () => {
+      trainScreen = "lesson";
+      trainStep = "learn";
+      renderTrain();
+    };
+  }
+  document.getElementById("retryLesson").onclick = () => startLessonDrill(lesson);
+  document.getElementById("backPath").onclick = () => {
+    trainScreen = "path";
+    renderTrain();
+  };
+}
+
 function startCards(reshuffle = true) {
   setBrowsing(false);
+  lessonQuizActive = false;
   let all = getAllPhrases();
   if (quizMode === "favorites") all = all.filter(p => favoriteIds.has(phraseId(p)));
   if (quizMode === "review") {
@@ -1853,12 +2419,21 @@ function saveFromInterpreter() {
 
 function startQuiz(fresh = true) {
   setBrowsing(false);
+  if (quizMode !== "lesson") lessonQuizActive = false;
   let all = getAllPhrases();
   if (quizMode === "favorites") all = all.filter(p => favoriteIds.has(phraseId(p)));
   if (quizMode === "review") {
     const due = duePhrases();
     all = due.length ? due : all.filter(p => !knownIds.has(phraseId(p))).slice(0, 20);
     if (!all.length) all = getAllPhrases();
+  }
+  if (quizMode === "lesson") {
+    const lesson = buildCurriculum().find(l => l.id === shiftProgress.currentId);
+    if (lesson) {
+      startLessonDrill(lesson);
+      return;
+    }
+    quizMode = "mixed";
   }
   if (all.length < 4) {
     main.innerHTML = `<div class="empty"><h3>Need more phrases</h3><p>Add a few, star favorites, or wait for reviews to come due.</p></div>`;
@@ -1883,6 +2458,14 @@ function showQuestion() {
       bestScore = quizScore;
       localStorage.setItem("bestScore", String(bestScore));
     }
+    if (lessonQuizActive && quizMode === "lesson") {
+      const lesson = buildCurriculum().find(l => l.id === shiftProgress.currentId);
+      const ratio = quizQuestions.length ? quizScore / quizQuestions.length : 0;
+      if (lesson) {
+        completeLesson(lesson, ratio >= LESSON_PASS);
+        return;
+      }
+    }
     const ratio = quizScore / quizQuestions.length;
     const line = ratio >= 0.8 ? pickLine(QUIZ_LINES.win)
       : ratio >= 0.5 ? pickLine(QUIZ_LINES.mid)
@@ -1901,35 +2484,56 @@ function showQuestion() {
     `;
     document.getElementById("retryQuiz").onclick = () => startQuiz(true);
     document.getElementById("homeAfterQuiz").onclick = () => {
-      currentView = "home";
+      setNavView("home");
       quizMode = "mixed";
-      document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("on", x.dataset.view === "home"));
       render();
     };
     return;
   }
 
   const q = quizQuestions[quizIndex];
-  const pool = getAllPhrases();
+  const lesson = (quizMode === "lesson")
+    ? buildCurriculum().find(l => l.id === shiftProgress.currentId)
+    : null;
+  const pool = quizMode === "lesson" && lesson
+    ? lessonPhrases(lesson)
+    : getAllPhrases();
+  const distractPool = getAllPhrases();
   const esToEn = quizDirection !== "en-es";
   const prompt = esToEn ? q.es : q.en;
   const answer = esToEn ? q.en : q.es;
   const options = [answer];
   let guard = 0;
+  const drawFrom = pool.length >= 4 ? pool : distractPool;
   while (options.length < 4 && guard++ < 80) {
-    const randP = pool[Math.floor(Math.random() * pool.length)];
+    const randP = drawFrom[Math.floor(Math.random() * drawFrom.length)];
+    const rand = esToEn ? randP.en : randP.es;
+    if (!options.includes(rand)) options.push(rand);
+  }
+  while (options.length < 4 && guard++ < 120) {
+    const randP = distractPool[Math.floor(Math.random() * distractPool.length)];
     const rand = esToEn ? randP.en : randP.es;
     if (!options.includes(rand)) options.push(rand);
   }
   options.sort(() => Math.random() - 0.5);
 
-  main.innerHTML = `
-    <div class="panel">
+  const modeSwitch = quizMode === "lesson" && lesson ? `
+      <div class="section-head" style="margin-top:0;">
+        <h2 style="font-size:1.35rem;">Shift ${lesson.number} Check</h2>
+        <button type="button" class="btn ghost" id="backPathQuiz" style="padding:8px 12px;font-size:0.8rem;">All shifts</button>
+      </div>
+      ${lessonStepBar("drill")}
+    ` : `
       <div class="mode-switch" role="group" aria-label="Drill mode">
         <button type="button" class="${quizMode === "mixed" ? "on" : ""}" data-mode="mixed">All</button>
         <button type="button" class="${quizMode === "review" ? "on" : ""}" data-mode="review">Review</button>
         <button type="button" class="${quizMode === "favorites" ? "on" : ""}" data-mode="favorites">★ Favs</button>
       </div>
+    `;
+
+  main.innerHTML = `
+    <div class="panel">
+      ${modeSwitch}
       <div class="mode-switch" role="group" aria-label="Drill direction" style="margin-top:8px;">
         <button type="button" class="${esToEn ? "on" : ""}" data-dir="es-en">ES → EN</button>
         <button type="button" class="${!esToEn ? "on" : ""}" data-dir="en-es">EN → ES</button>
@@ -1938,7 +2542,7 @@ function showQuestion() {
         <span>Q ${quizIndex + 1} / ${quizQuestions.length}</span>
         <span>${quizStreak ? `Streak ${quizStreak}` : "No streak yet"}</span>
       </div>
-      <div class="track"><i style="width:${(quizIndex / quizQuestions.length) * 100}%"></i></div>
+      <div class="track"><i style="width:${(quizIndex / Math.max(quizQuestions.length, 1)) * 100}%"></i></div>
       ${imageTag(q, "quiz-pic")}
       <div class="quiz-prompt">${escapeHtml(prompt)}</div>
       <p class="lead" style="margin-bottom:0;">${esToEn ? "What does it mean?" : "How do you say it?"}</p>
@@ -1954,6 +2558,7 @@ function showQuestion() {
   `;
   document.querySelectorAll(".mode-switch button[data-mode]").forEach(b => {
     b.onclick = () => {
+      lessonQuizActive = false;
       quizMode = b.dataset.mode;
       startQuiz(true);
     };
@@ -1965,6 +2570,16 @@ function showQuestion() {
       showQuestion();
     };
   });
+  const backPathQuiz = document.getElementById("backPathQuiz");
+  if (backPathQuiz) {
+    backPathQuiz.onclick = () => {
+      lessonQuizActive = false;
+      trainScreen = "path";
+      setNavView("train");
+      renderTrain();
+    };
+  }
+  if (quizMode === "lesson" && lesson) bindLessonSteps(lesson);
   document.getElementById("hearQ").onclick = () => speak(q);
   document.querySelectorAll(".option").forEach(opt => {
     opt.onclick = () => {
@@ -2094,56 +2709,72 @@ function renderProgress() {
     return;
   }
 
+  const lessons = buildCurriculum();
+  const shiftDone = shiftProgress.completed.length;
   panel.innerHTML = `
     <div class="panel">
       <h2>Your stats</h2>
       <p class="lead">
-        Known + favorites + spaced review. Built-in jerga ships with MX audio.
+        Linear Shift path + free Drill. Built-in jerga ships with MX audio.
         ${offline ? `<span class="offline-pill">Offline</span>` : `<span class="offline-pill" style="background:#fff;">Online ready</span>`}
       </p>
       <div class="stat-grid">
+        <div class="stat"><b>${shiftDone}/${lessons.length || 0}</b><span>Shifts</span></div>
         <div class="stat"><b>${known}</b><span>Known</span></div>
         <div class="stat"><b>${favs}</b><span>Favorites</span></div>
         <div class="stat"><b>${due}</b><span>Due</span></div>
         <div class="stat"><b>${bestScore}</b><span>Best drill</span></div>
-        <div class="stat"><b>${streakBest}</b><span>Best streak</span></div>
         <div class="stat"><b>${customCount}</b><span>Custom</span></div>
       </div>
       <div class="quiz-meta"><span>Banked · ${total} total</span><span>${pct}%</span></div>
       <div class="track"><i style="width:${pct}%"></i></div>
       <div class="btn-row">
-        <button type="button" class="btn" id="goFlip">Flip cards</button>
-        <button type="button" class="btn steel" id="goDrill">Start Drill</button>
-        <button type="button" class="btn ghost" id="goReviewMore">Review due</button>
+        <button type="button" class="btn" id="goShiftMore">Shift path</button>
+        <button type="button" class="btn steel" id="goDrill">Free Drill</button>
+        <button type="button" class="btn ghost" id="goFlip">Flip deck</button>
       </div>
       <div class="btn-row">
+        <button type="button" class="btn ghost" id="goReviewMore">Review due</button>
         <button type="button" class="btn ghost" id="clearKnown">Reset known</button>
+        <button type="button" class="btn ghost" id="resetShift">Reset shifts</button>
+      </div>
+      <div class="btn-row">
         <button type="button" class="btn ghost" id="replayOnboard">Show tips</button>
       </div>
     </div>
   `;
+  document.getElementById("goShiftMore").onclick = () => {
+    trainScreen = "path";
+    setNavView("train");
+    renderTrain();
+  };
   document.getElementById("goFlip").onclick = () => {
-    currentView = "cards";
     quizMode = "mixed";
-    document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("on", x.dataset.view === "cards"));
+    currentView = "cards";
+    document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("on"));
     startCards(true);
   };
   document.getElementById("goDrill").onclick = () => {
-    currentView = "quiz";
     quizMode = "mixed";
-    document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("on", x.dataset.view === "quiz"));
+    setNavView("quiz");
     startQuiz(true);
   };
   document.getElementById("goReviewMore").onclick = () => {
-    currentView = "quiz";
     quizMode = "review";
-    document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("on", x.dataset.view === "quiz"));
+    setNavView("quiz");
     startQuiz(true);
   };
   document.getElementById("clearKnown").onclick = () => {
     knownIds = new Set();
     persistKnown();
     toast("Known list cleared");
+    renderProgress();
+  };
+  document.getElementById("resetShift").onclick = () => {
+    shiftProgress = { completed: [], currentId: null, step: "learn" };
+    persistShift();
+    ensureShiftCursor();
+    toast("Shift path reset");
     renderProgress();
   };
   document.getElementById("replayOnboard").onclick = () => {
@@ -2500,6 +3131,7 @@ function mountTranslate() {
 function render() {
   renderTabs();
   if (currentView === "home") renderHome();
+  else if (currentView === "train") renderTrain();
   else if (currentView === "cards") startCards(true);
   else if (currentView === "quiz") startQuiz(true);
   else if (currentView === "add") renderAdd();
@@ -2516,7 +3148,16 @@ document.querySelectorAll(".nav-btn").forEach(b => {
     b.classList.add("on");
     currentView = b.dataset.view;
     currentCat = "all";
-    if (currentView !== "quiz" && currentView !== "cards") quizMode = "mixed";
+    if (currentView === "train") {
+      trainScreen = "path";
+      trainStep = shiftProgress.step || "learn";
+    } else if (currentView !== "quiz" && currentView !== "cards") {
+      quizMode = "mixed";
+      lessonQuizActive = false;
+    } else if (currentView === "quiz") {
+      lessonQuizActive = false;
+      if (quizMode === "lesson") quizMode = "mixed";
+    }
     searchEl.value = "";
     render();
   };

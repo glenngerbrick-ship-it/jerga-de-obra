@@ -1,4 +1,4 @@
-const CACHE = "jerga-de-obra-v10";
+const CACHE = "jerga-de-obra-v11";
 const ASSETS = [
   "./",
   "./index.html",
